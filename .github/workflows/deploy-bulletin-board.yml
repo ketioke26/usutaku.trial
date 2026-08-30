@@ -37,8 +37,17 @@ jobs:
         run: |
           set -e
           URL="https://usutaku-bulletin-board.usutaku-trial.workers.dev"
-          echo "GET $URL/"
-          curl -sS -o /dev/null -w "status=%{http_code}\n" "$URL/"
+          echo "GET $URL/ (retrying for DNS/TLS propagation)"
+          for i in $(seq 1 10); do
+            CODE=$(curl -sS -o /dev/null -w "%{http_code}" "$URL/" || echo "000")
+            echo "attempt $i: status=$CODE"
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 6
+          done
+          if [ "$CODE" != "200" ]; then
+            echo "site did not come up in time"
+            exit 1
+          fi
           echo "POST $URL/api/posts"
           curl -sS -X POST "$URL/api/posts" -H "Content-Type: application/json" \
             -d '{"name":"CIスモークテスト","message":"デプロイ確認用の自動投稿です"}'

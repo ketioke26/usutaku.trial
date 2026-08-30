@@ -32,3 +32,17 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           workingDirectory: bulletin-board
           command: deploy
+
+      - name: Smoke test
+        run: |
+          set -e
+          URL="https://usutaku-bulletin-board.usutaku-trial.workers.dev"
+          echo "GET $URL/"
+          curl -sS -o /dev/null -w "status=%{http_code}\n" "$URL/"
+          echo "POST $URL/api/posts"
+          curl -sS -X POST "$URL/api/posts" -H "Content-Type: application/json" \
+            -d '{"name":"CIスモークテスト","message":"デプロイ確認用の自動投稿です"}'
+          echo
+          echo "GET $URL/api/posts"
+          curl -sS "$URL/api/posts"
+          echo

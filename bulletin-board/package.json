@@ -1,0 +1,14 @@
+{
+  "name": "bulletin-board",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:remote": "wrangler d1 execute bulletin-board-db --remote --file=./schema.sql",
+    "db:init:local": "wrangler d1 execute bulletin-board-db --local --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

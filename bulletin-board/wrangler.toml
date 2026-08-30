@@ -1,0 +1,8 @@
+name = "usutaku-bulletin-board"
+main = "src/index.js"
+compatibility_date = "2025-08-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bulletin-board-db"
+database_id = "a7cf569b-d835-4aa0-9fb2-b77e7e078f1b"

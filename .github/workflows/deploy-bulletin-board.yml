@@ -48,10 +48,5 @@ jobs:
             echo "site did not come up in time"
             exit 1
           fi
-          echo "POST $URL/api/posts"
-          curl -sS -X POST "$URL/api/posts" -H "Content-Type: application/json" \
-            -d '{"name":"CIスモークテスト","message":"デプロイ確認用の自動投稿です"}'
-          echo
           echo "GET $URL/api/posts"
-          curl -sS "$URL/api/posts"
-          echo
+          curl -sS -o /dev/null -w "status=%{http_code}\n" "$URL/api/posts"

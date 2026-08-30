@@ -19,6 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ensure workers.dev subdomain is registered
+        run: |
+          curl -sS -X PUT "https://api.cloudflare.com/client/v4/accounts/b6a2ea88d6a827f84b2895e003452e8f/workers/subdomain" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"subdomain":"usutaku-trial"}'
+
       - name: Deploy with Wrangler
         uses: cloudflare/wrangler-action@v3
         with:

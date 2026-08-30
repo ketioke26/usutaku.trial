@@ -1,6 +1,8 @@
 name = "usutaku-bulletin-board"
 main = "src/index.js"
 compatibility_date = "2025-08-01"
+account_id = "b6a2ea88d6a827f84b2895e003452e8f"
+workers_dev = true
 
 [[d1_databases]]
 binding = "DB"

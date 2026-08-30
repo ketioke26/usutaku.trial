@@ -1,0 +1,27 @@
+name: Deploy bulletin board to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+      - claude/simple-bulletin-board-q93yh1
+    paths:
+      - "bulletin-board/**"
+      - ".github/workflows/deploy-bulletin-board.yml"
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bulletin-board
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy with Wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: bulletin-board
+          command: deploy
